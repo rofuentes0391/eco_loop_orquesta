@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eco-loop.local/schemas/artifact.schema.json",
+  "title": "Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "artifact_type",
+    "description"
+  ],
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "description": "ID único (ej: a-0001)"
+    },
+    "artifact_type": {
+      "type": "string",
+      "enum": [
+        "file",
+        "text",
+        "json",
+        "link"
+      ]
+    },
+    "mime_type": {
+      "type": "string"
+    },
+    "filename": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "uri": {
+      "type": "string"
+    },
+    "produced_by": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 3
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "$ref": "citation.schema.json"
+      },
+      "minItems": 0
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

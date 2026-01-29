@@ -1,0 +1,15 @@
+pydantic>=2.7.0,<3
+# eco_loop_orquesta - requirements
+# Nota: el proyecto fue escrito para Pydantic v2 (usa model_dump/model_copy)
+
+fastapi
+uvicorn
+pydantic>=2
+requests
+streamlit
+
+openpyxl
+python-docx
+reportlab
+
+pytest

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eco-loop.local/schemas/blackbox_event.schema.json",
+  "title": "BlackboxEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "project_id",
+    "tipo_evento",
+    "tag",
+    "descripcion",
+    "responsable",
+    "impacto"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "ID único del evento (ej: bbx-1730000000)"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tipo_evento": {
+      "type": "string",
+      "enum": [
+        "DECISION",
+        "CAMBIO",
+        "HALLAZGO",
+        "NO_CONFORMIDAD",
+        "HITO",
+        "AUDITORIA"
+      ]
+    },
+    "tag": {
+      "type": "string",
+      "enum": [
+        "PRESUPUESTO",
+        "DISEÑO",
+        "INFRAESTRUCTURA",
+        "TECNOLOGIA",
+        "NORMATIVA",
+        "PERSONAS",
+        "ESTRATEGIA",
+        "INVESTIGACION",
+        "AUDITORIA"
+      ]
+    },
+    "descripcion": {
+      "type": "string",
+      "minLength": 3
+    },
+    "responsable": {
+      "type": "string",
+      "enum": [
+        "CFO",
+        "CMO",
+        "CORFO",
+        "QA",
+        "ARQ",
+        "PROC",
+        "MECH",
+        "ELEC",
+        "ROBOT",
+        "HVAC",
+        "SOLAR",
+        "ENV",
+        "APR",
+        "LEG",
+        "HR"
+      ]
+    },
+    "impacto": {
+      "type": "string",
+      "enum": [
+        "ALTO",
+        "MEDIO",
+        "BAJO"
+      ]
+    },
+    "impacto_detectado": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "evidence_citation_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

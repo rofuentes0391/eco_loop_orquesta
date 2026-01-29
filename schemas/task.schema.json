@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eco-loop.local/schemas/task.schema.json",
+  "title": "Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "project_id",
+    "de_entidad",
+    "a_entidad",
+    "entregable",
+    "tipo_tarea",
+    "prioridad",
+    "estado"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "ID único (timestamp o UUID)"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "de_entidad": {
+      "type": "string",
+      "description": "Asignado (persona/rol/área)"
+    },
+    "a_entidad": {
+      "type": "string",
+      "description": "Solicitante (persona/rol/área)"
+    },
+    "entregable": {
+      "type": "string",
+      "minLength": 3
+    },
+    "tipo_tarea": {
+      "type": "string",
+      "enum": [
+        "EJECUCION",
+        "INVESTIGACION",
+        "CORRECCION_QA"
+      ]
+    },
+    "prioridad": {
+      "type": "string",
+      "enum": [
+        "ALTA",
+        "MEDIA",
+        "BAJA"
+      ]
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "PENDIENTE",
+        "COMPLETADA"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "PRESUPUESTO",
+          "DISEÑO",
+          "INFRAESTRUCTURA",
+          "TECNOLOGIA",
+          "NORMATIVA",
+          "PERSONAS",
+          "ESTRATEGIA",
+          "INVESTIGACION",
+          "AUDITORIA"
+        ]
+      },
+      "minItems": 0
+    },
+    "linked_event_id": {
+      "type": "string",
+      "description": "Opcional: evento de Caja Negra / bitácora asociado"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "due_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

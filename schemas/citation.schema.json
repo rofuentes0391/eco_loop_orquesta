@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eco-loop.local/schemas/citation.schema.json",
+  "title": "Citation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "citation_id",
+    "source_type",
+    "title",
+    "reference"
+  ],
+  "properties": {
+    "citation_id": {
+      "type": "string",
+      "description": "ID único de la cita (ej: c-0001)"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "user_provided",
+        "internal_doc",
+        "web",
+        "calculated",
+        "assumption"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "reference": {
+      "type": "string",
+      "description": "URL (web) o ruta/identificador (internal/user).",
+      "minLength": 3
+    },
+    "author": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "accessed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "excerpt": {
+      "type": "string",
+      "description": "Extracto corto (máx recomendado ~300-500 chars)."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Resumen en lenguaje propio."
+    },
+    "reliability": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ],
+      "description": "A=oficial/primaria; B=secundaria confiable; C=limitada."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}
