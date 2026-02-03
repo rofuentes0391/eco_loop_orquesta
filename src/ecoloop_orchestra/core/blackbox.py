@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import time
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Union, get_args
 
 from ecoloop_orchestra.core.types import AgentId, BlackboxEvent, EventType, Severity, Tag
 
@@ -48,13 +48,11 @@ def _normalize_tag(v: Union[Tag, str]) -> Tag:
 
 
 def _normalize_agent(v: Union[AgentId, str]) -> AgentId:
-    if isinstance(v, AgentId):
-        return v
     s = (v or "").strip().upper()
-    try:
-        return AgentId(s)
-    except ValueError as e:
-        raise ValueError(f"responsable inválido: {v}") from e
+    allowed = set(get_args(AgentId))
+    if s in allowed:
+        return s  # type: ignore[return-value]
+    raise ValueError(f"responsable inválido: {v}")
 
 
 def _normalize_severity(v: Union[Severity, str]) -> Severity:

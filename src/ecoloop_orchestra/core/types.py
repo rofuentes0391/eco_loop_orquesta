@@ -268,7 +268,7 @@ class Task(BaseModel):
 
     tipo_tarea: TaskType
     prioridad: Priority
-    estado: TaskStatus = TaskStatus.PENDIENTE
+    estado: TaskStatus
 
     tags: List[Tag] = Field(default_factory=list)
     linked_event_id: Optional[str] = None
